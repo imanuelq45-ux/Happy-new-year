@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Happy New Year, Maudla</title>
+    <style>
+      body {
+        margin: 0;
+        background: #140a10;
+        color: #ffd9e1;
+        font-family: Georgia, serif;
+        text-align: center;
+      }
+      h1 {
+        font-weight: normal;
+        font-style: italic;
+        font-size: clamp(28px, 7vw, 54px);
+        margin: 0;
+        padding: 24px 12px 4px;
+      }
+      p {
+        margin: 0 0 16px;
+        opacity: 0.8;
+      }
+      #box {
+        overflow: auto;
+        width: min(94vw, calc(78vh * 0.5545));
+        aspect-ratio: 610/1100;
+        margin: 0 auto;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        cursor: zoom-in;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hello Maudla,</h1>
+    <p>Every word in this picture is for you. Tap to look closer.</p>
+
+    <div id="box">
+      <canvas
+        id="c"
+        width="2196"
+        height="3960"
+        aria-label="Portrait of Maudla made from words"
+      ></canvas>
+    </div>
+    <script>
+      const c = document.getElementById("c"),
+        g = c.getContext("2d"),
+        box = document.getElementById("box"),
+        img = new Image();
+      const photo = () =>
+        g.drawImage(img, 30, 0, 610, 1100, 0, 0, c.width, c.height);
+      img.onload = () => {
+        g.font = 'bold 15px "Courier New",monospace';
+        g.textBaseline = "top";
+        g.fillStyle = "#fff";
+        const t = "HAPPY NEW YEAR MAUDLA \u2665 ";
+        const n = Math.ceil(c.width / g.measureText("M").width) + 1;
+        const s = t.repeat(Math.ceil(n / t.length) + 2);
+        for (let y = 0, r = 0; y < c.height; y += 13, r++) {
+          const o = (r * 7) % t.length;
+          g.fillText(s.slice(o, o + n), 0, y);
+        }
+        g.globalCompositeOperation = "source-in";
+        photo();
+        g.globalCompositeOperation = "destination-over";
+        g.globalAlpha = 0.42;
+        photo();
+        g.globalAlpha = 1;
+        g.fillStyle = "#000";
+        g.fillRect(0, 0, c.width, c.height);
+      };
+      img.src = "maudla.jpg";
+      let z = false;
+      c.onclick = (e) => {
+        const r = c.getBoundingClientRect(),
+          x = (e.clientX - r.left) / r.width,
+          y = (e.clientY - r.top) / r.height;
+        z = !z;
+        c.style.width = z ? "500%" : "100%";
+        c.style.cursor = z ? "zoom-out" : "zoom-in";
+        if (z) {
+          box.scrollLeft = x * c.clientWidth - box.clientWidth / 2;
+          box.scrollTop = y * c.clientHeight - box.clientHeight / 2;
+        }
+      };
+    </script>
+    <br />
+    <footer>
+      <p>
+        My wish for you is to have great health, <br />
+        explore more places, more money and <br />most importantly live life freely.
+        <p>Yours Truly, <br>Kwame Amenya Jr</p>
+      </p>
+    </footer>
+  </body>
+</html>
